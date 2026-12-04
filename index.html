@@ -1,0 +1,1958 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tugasan Tutor</title>
+<meta name="theme-color" content="#2f7d5b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tugasan">
+<style>
+/* Tema: cerah, minimalis, latar pemandangan (gunung & padang hijau) */
+:root{--bg:#fff;--tx:#1d2b26;--mut:#6b7a74;--ac:#2f7d5b;--acs:#eef5ef;--bd:#e3ebe5;--dg:#d4503f;--wn:#b87a14;--wns:#fdf6e7;--card:rgba(255,255,255,.94);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:#cfe8f5}
+html,body{margin:0}
+body{color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='640' cy='120' r='44' fill='%23fff4c7'/%3E%3Cg fill='%23fff' opacity='.9'%3E%3Cellipse cx='150' cy='110' rx='60' ry='16'/%3E%3Cellipse cx='190' cy='96' rx='40' ry='14'/%3E%3Cellipse cx='470' cy='170' rx='70' ry='15'/%3E%3C/g%3E%3Cpath d='M0 400L110 290 200 360 330 250 450 370 560 300 680 380 800 320V600H0Z' fill='%23b4d4e8'/%3E%3Cpath d='M0 450L130 350 250 440 380 340 520 450 650 370 800 450V600H0Z' fill='%2394c7b5'/%3E%3Cpath d='M0 500Q200 440 400 490T800 470V600H0Z' fill='%23a4da8e'/%3E%3Cpath d='M0 550Q250 500 480 545T800 525V600H0Z' fill='%2380c672'/%3E%3C/svg%3E") center bottom/cover no-repeat,linear-gradient(#bfe2f4,#eef8fc 65%)}
+button{font:inherit;cursor:pointer}
+#app{max-width:520px;margin:0 auto;padding:20px 20px 150px}
+.hd-title{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;color:#1d3b33;margin:4px 0 16px}
+
+/* susun atur utama + wing kanan reminder */
+.main-col{min-width:0}
+.rm-box{background:var(--card);border-radius:18px;box-shadow:0 4px 14px rgba(30,60,50,.1);padding:16px;margin-top:18px;border-top:4px solid var(--wn)}
+.rm-box h2{margin:0 0 10px;font-size:16px;font-weight:800;color:#1d3b33;display:flex;align-items:center;justify-content:space-between}
+.rm-badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--wns);color:var(--wn);padding:3px 8px;border-radius:12px}
+.rm-item{background:#f8fbf9;border-radius:12px;padding:10px 12px;margin-bottom:8px;border-left:3px solid var(--ac)}
+.rm-item.ph{border-left-color:var(--wn);background:var(--wns)}
+.rm-item.gt{border-left-color:var(--dg)}
+.rm-item b{display:block;font-size:14px}
+.rm-item small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.rm-empty{color:var(--mut);font-size:13px;margin:0}
+
+@media (min-width:860px){
+  #app{max-width:920px}
+  .layout-wing{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+  .rm-box{position:sticky;top:20px;margin-top:0}
+}
+
+/* tajuk & navigasi tarikh */
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.tt{text-align:center;display:flex;flex-direction:column}
+.tt b{font-size:20px;font-weight:700}
+small{color:var(--mut);font-size:13px}
+.sm{color:#33403b;font-size:13px;margin:8px 0 12px}
+.ic{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);color:var(--tx);font-size:22px;box-shadow:0 2px 8px rgba(30,60,50,.1)}
+.pg{display:block;height:6px;background:var(--bd);border-radius:3px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .3s}
+h3{display:inline-block;font-size:12px;color:#33403b;background:var(--card);text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:4px 12px;border-radius:20px;margin:20px 0 8px}
+
+/* kad senarai & cuti umum */
+.it,.rw,.wk,.ph-card{display:flex;align-items:center;gap:14px;background:var(--card);border:0;border-radius:16px;box-shadow:0 2px 8px rgba(30,60,50,.08);padding:14px 16px;margin:0 0 10px;width:100%;text-align:left;color:var(--tx)}
+.ph-card{background:var(--wns);box-shadow:inset 4px 0 0 var(--wn)}
+.ph-tag{font-size:11px;font-weight:700;color:var(--wn);background:#fff;padding:3px 8px;border-radius:10px;flex:none}
+.it input{position:absolute;opacity:0;pointer-events:none}
+.bx{width:24px;height:24px;border-radius:50%;border:2px solid #b9c9c0;flex:none;display:grid;place-items:center}
+.it input:checked+.bx{background:var(--ac);border-color:var(--ac)}
+.it input:checked+.bx::after{content:"✓";color:#fff;font-size:14px;font-weight:700}
+.tx{display:flex;flex-direction:column;flex:1;min-width:0;word-break:break-word}
+.rw .tx small,.ph-card .tx small{display:block}
+.dn .tx{opacity:.45;text-decoration:line-through}
+.em{text-align:center;color:var(--mut);background:var(--card);border-radius:16px;padding:32px 16px}
+.lk{display:block;margin:16px auto;background:var(--card);border:0;border-radius:20px;padding:8px 16px;color:var(--ac);font-size:14px;font-weight:600}
+.wk>span:first-child{display:flex;flex-direction:column;width:76px}
+.wk .pg{flex:1}
+.wk em{font-style:normal;color:var(--mut);width:36px;text-align:right}
+.wk.td,.rw.cw{background:#e3f4df;box-shadow:inset 0 0 0 2px var(--ac)}
+.rw.bt{box-shadow:inset 4px 0 0 var(--dg)}
+.del{border:0;background:none;color:var(--mut);font-size:13px;padding:8px}
+.del.on{color:var(--dg);font-weight:600}
+.ng{color:var(--dg)}
+
+/* tab modul */
+.mb{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 0 24px}
+.mb button{min-height:112px;padding:16px 8px;border:0;border-radius:22px;background:var(--card);color:var(--tx);font-size:clamp(16px,4.6vw,22px);font-weight:700;line-height:1.2;overflow-wrap:anywhere;box-shadow:0 4px 14px rgba(30,60,50,.12)}
+.mb .on{background:var(--ac);color:#fff}
+
+/* navigasi bawah & butang tambah */
+#nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+#nav button{flex:1;padding:14px 0;border:0;background:none;color:var(--mut);font-size:15px}
+#nav button.on{color:var(--ac);font-weight:700}
+#fab{position:fixed;right:20px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:28px;box-shadow:0 4px 14px rgba(30,60,50,.25)}
+
+/* panel tambah tugasan */
+#sh{position:fixed;inset:0;display:none;z-index:20}
+#sh.on{display:block}
+.bk{position:absolute;inset:0;background:rgba(20,40,32,.3)}
+.pn{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto}
+.pn h2{margin:0 0 12px;font-size:18px;font-weight:700}
+.pn input{width:100%}
+.seg,.chips{display:flex;gap:6px;margin-bottom:12px}
+.seg button,.chips button{flex:1;padding:10px 0;border:0;border-radius:12px;background:var(--acs);color:var(--mut);font-size:14px}
+.seg .on,.chips .on{background:var(--ac);color:#fff;font-weight:600}
+.fl{display:block;font-size:13px;color:var(--mut)}
+.sv{width:100%;padding:14px;border:0;border-radius:14px;background:var(--ac);color:#fff;font-weight:700;margin-top:4px}
+
+/* borang */
+.fm{background:var(--card);border-radius:16px;box-shadow:0 2px 8px rgba(30,60,50,.08);padding:14px 16px;margin:0 0 16px}
+.fm summary{cursor:pointer;font-weight:700;color:var(--ac)}
+#app input:not([type=checkbox]),#app select,#app textarea,.pn input{font:inherit;padding:11px 12px;border:0;border-radius:12px;background:var(--acs);color:var(--tx);margin:4px 0 12px;max-width:100%}
+.fm input:not([type=checkbox]),.fm .fl>select,.fm textarea{width:100%;resize:vertical}
+#app .nt{width:44%;margin:0}
+.tm{display:flex;gap:6px}
+.tm select{flex:1}
+.ck{display:inline-flex;align-items:center;gap:6px;margin:4px 14px 8px 0;color:var(--tx);font-size:15px}
+.er{color:var(--dg);font-size:13px;margin:0 0 8px}
+.ok{color:var(--ac);font-size:13px;margin:6px 0 0;font-weight:600}
+
+/* tambahan: kotak ketiga terakhir, tambah pantas, program lepas */
+.mb button:last-child:nth-child(odd){grid-column:1/-1}
+.qa{display:flex;gap:8px;margin:0 0 18px}
+#app .qa input{flex:1;min-width:0;margin:0;background:var(--card);box-shadow:0 2px 8px rgba(30,60,50,.08)}
+.qa button{border:0;border-radius:12px;background:var(--ac);color:#fff;font-weight:700;padding:0 18px}
+.rw.pst{opacity:.55}
+
+/* kotak oren Reminder di wing kanan sebelah Hari ini */
+.rm-box{background:linear-gradient(180deg,#fff9ee 0%,#fdf3df 100%);border:1.5px solid #f0cfa0;border-top:4px solid var(--wn);box-shadow:0 4px 14px rgba(184,122,20,.14)}
+.rm-badge{background:#fae5c3;color:#9a6209}
+.rm-item{background:rgba(255,255,255,.88);border-left:3px solid var(--wn)}
+
+/* tajuk besar hero atas (tarikh & minggu) — penuh lebar atas & warna berbeza daripada hijau Tugasan Tutor */
+.top-hero{margin:0 0 22px;background:linear-gradient(135deg,rgba(255,255,255,.92) 0%,rgba(235,244,251,.94) 100%);border:1.5px solid #cfe0ee;border-radius:22px;padding:18px 20px 14px;box-shadow:0 4px 16px rgba(31,68,99,.1)}
+.top-date-hd{gap:12px;margin-bottom:14px}
+.top-date-hd .tt{flex:1;min-width:0}
+.top-date-hd .tt b{font-size:clamp(26px,6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#1e4363}
+.top-date-hd .tt small{display:block;margin-top:6px;font-size:clamp(15px,3.8vw,19px);font-weight:700;letter-spacing:-.01em;line-height:1.35;color:#2d567a}
+.top-date-hd .wk-pill{display:inline-block;background:#e4eff8;color:#1f5885;border:1px solid #c3daed;font-weight:800;padding:2px 12px;border-radius:999px}
+.top-date-hd .ic{width:46px;height:46px;font-size:26px;flex:none;background:#fff;color:#1e4363;box-shadow:0 2px 8px rgba(31,68,99,.12)}
+.rw.brk{background:#eef3fb;box-shadow:inset 4px 0 0 #6c8fc7}
+.rw.brk.cw{box-shadow:inset 0 0 0 2px #6c8fc7}
+.rw .dr{margin:0;flex:1 1 120px;min-width:0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<button id="fab" data-a="new" aria-label="Tambah tugasan">+</button>
+<nav id="nav">
+<button data-a="v" data-v="day">Hari</button>
+<button data-a="v" data-v="week">Minggu</button>
+<button data-a="v" data-v="all">Semua</button>
+</nav>
+<div id="sh"></div>
+<script>
+const $ = (selector) => document.querySelector(selector);
+
+const DAY_NAMES = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+const MONTH_NAMES = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+const REPEAT_LABELS = { d: 'Harian', w: 'Mingguan', o: 'Sekali' };
+
+const pad2 = (num) => String(num).padStart(2, '0');
+
+const toDateStr = (dateObj) => {
+  return `${dateObj.getFullYear()}-${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+};
+
+const parseDate = (str) => {
+  const [y, m, d] = String(str || '').split('-').map(Number);
+  return new Date(y || 2026, (m || 1) - 1, d || 1);
+};
+
+const addDays = (dateStr, days) => {
+  const d = parseDate(dateStr);
+  d.setDate(d.getDate() + days);
+  return toDateStr(d);
+};
+
+const todayStr = () => toDateStr(new Date());
+
+const escapeHtml = (val) => {
+  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  return String(val).replace(/[&<>"']/g, (ch) => map[ch]);
+};
+
+const formatFullDate = (str) => {
+  const d = parseDate(str);
+  return `${DAY_NAMES[d.getDay()]}, ${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+};
+
+const formatShortDate = (str) => {
+  const d = parseDate(str);
+  return `${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+};
+
+const formatOptionalDate = (str) => (str ? formatFullDate(str) : '-');
+
+// Cuti Umum Malaysia & Negeri Sembilan (Dis 2026 - Jun 2027)
+// "tarikh jangkaan" = bergantung pada pengumuman rasmi (cerapan anak bulan).
+const PUBLIC_HOLIDAYS = [
+  { date: '2026-12-25', name: 'Hari Krismas', scope: 'Malaysia' },
+  { date: '2027-01-01', name: 'Tahun Baru 2027', scope: 'Malaysia' },
+  { date: '2027-01-06', name: 'Israk dan Mikraj', scope: 'Negeri Sembilan · tarikh jangkaan' },
+  { date: '2027-01-14', name: 'Hari Keputeraan Yang di-Pertuan Besar Negeri Sembilan', scope: 'Negeri Sembilan' },
+  { date: '2027-01-22', name: 'Thaipusam', scope: 'Negeri Sembilan' },
+  { date: '2027-02-06', name: 'Tahun Baru Cina (Hari Pertama)', scope: 'Malaysia' },
+  { date: '2027-02-07', name: 'Tahun Baru Cina (Hari Kedua)', scope: 'Malaysia' },
+  { date: '2027-02-08', name: 'Cuti ganti Tahun Baru Cina', scope: 'Malaysia' },
+  { date: '2027-03-10', name: 'Hari Raya Aidilfitri (Hari Pertama)', scope: 'Malaysia · tarikh jangkaan' },
+  { date: '2027-03-11', name: 'Hari Raya Aidilfitri (Hari Kedua)', scope: 'Malaysia · tarikh jangkaan' },
+  { date: '2027-05-01', name: 'Hari Pekerja', scope: 'Malaysia' },
+  { date: '2027-05-17', name: 'Hari Raya Aidiladha', scope: 'Malaysia · tarikh jangkaan' },
+  { date: '2027-05-20', name: 'Hari Wesak', scope: 'Malaysia' },
+  { date: '2027-06-06', name: 'Awal Muharam (Maal Hijrah)', scope: 'Malaysia · tarikh jangkaan' },
+  { date: '2027-06-07', name: 'Hari Keputeraan YDP Agong', scope: 'Malaysia' },
+  { date: '2027-06-08', name: 'Cuti ganti Awal Muharam', scope: 'Malaysia' }
+];
+
+const holidaysOn = (dateStr) => PUBLIC_HOLIDAYS.filter((item) => item.date === dateStr);
+
+const STORAGE_KEY = 'tugasan-v1';
+const APP_VERSION = 'v8-9';
+
+let tasks = [];
+let view = 'day';
+let cur = todayStr();
+let arm = null;
+let draftTask = null;
+let mod = 'todo';
+let sub = 'k';
+let wsel = 0;
+
+let extra = {
+  start: '',
+  notes: {},
+  sched: [],
+  ganti: [],
+  absen: [],
+  cuti: [],
+  prog: [],
+  aduan: []
+};
+
+try {
+  tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+} catch (err) {
+  tasks = [];
+}
+
+try {
+  extra = Object.assign(extra, JSON.parse(localStorage.getItem(`${STORAGE_KEY}x`) || '{}'));
+} catch (err) {
+  // Guna nilai lalai jika storan kosong atau tidak sah
+}
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    localStorage.setItem(`${STORAGE_KEY}x`, JSON.stringify(extra));
+  } catch (err) {
+    // Abaikan jika storan penuh atau disekat pelayar
+  }
+}
+
+const occursOn = (task, dateStr) => {
+  if (task.r === 'o') {
+    return task.date === dateStr;
+  }
+  return dateStr >= task.from && (task.r === 'd' || parseDate(dateStr).getDay() === task.dow);
+};
+
+const tasksOn = (dateStr) => {
+  return tasks
+    .filter((task) => occursOn(task, dateStr))
+    .sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99') || a.t.localeCompare(b.t));
+};
+
+const isTaskDone = (task, dateStr) => {
+  const key = task.r === 'o' ? task.date : dateStr;
+  return Boolean(task.done && task.done[key]);
+};
+
+const holidayCardHtml = (item) => {
+  return `<div class="ph-card"><span class="ph-tag">CUTI UMUM</span><span class="tx"><b>${escapeHtml(item.name)}</b><small>${formatFullDate(item.date)} · ${escapeHtml(item.scope)}</small></span></div>`;
+};
+
+const taskRowHtml = (task) => {
+  const done = isTaskDone(task, cur);
+  const overduePrefix = task.r === 'o' && task.date < cur ? `Asal ${formatShortDate(task.date)} · ` : '';
+  const timePrefix = task.time ? `${escapeHtml(task.time)} · ` : '';
+  return `<label class="it${done ? ' dn' : ''}"><input type="checkbox" data-a="tg" data-id="${task.id}" ${done ? 'checked' : ''}><span class="bx"></span><span class="tx">${escapeHtml(task.t)}<small>${overduePrefix}${timePrefix}${REPEAT_LABELS[task.r]}</small></span></label>`;
+};
+
+function topHeroBarHtml() {
+  const list = tasksOn(cur);
+  const doneCount = list.filter((t) => isTaskDone(t, cur)).length;
+  const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
+  const fullDate = formatFullDate(cur);
+  const titleText = fullDate;
+  const weekText = getWeekStatusLabel(cur);
+
+  return `<div class="top-hero"><div class="hd top-date-hd"><button class="ic" data-a="prev">‹</button><div class="tt"><b>${titleText}</b><small><span class="wk-pill">${escapeHtml(weekText)}</span></small></div><button class="ic" data-a="next">›</button></div>${quickAddHtml()}<div class="pg"><i style="width:${pct}%"></i></div><p class="sm">${doneCount} / ${list.length} selesai</p></div>`;
+}
+
+function renderDayView() {
+  const list = tasksOn(cur);
+  const isToday = cur === todayStr();
+  const overdue = isToday
+    ? tasks.filter((t) => t.r === 'o' && t.date < cur && !isTaskDone(t, cur))
+    : [];
+  const holidays = holidaysOn(cur);
+
+  let html = '';
+  if (holidays.length) {
+    html += holidays.map(holidayCardHtml).join('');
+  }
+  if (overdue.length) {
+    html += `<h3>Tertunggak</h3>${overdue.map(taskRowHtml).join('')}<h3>Hari ini</h3>`;
+  }
+  const todoItems = list.filter((t) => t.qa);
+  const otherItems = list.filter((t) => !t.qa);
+  const todoBoxHtml = `<div class="todo-box"><h3>TO-DO</h3>${
+    todoItems.length
+      ? todoItems.map(taskRowHtml).join('')
+      : '<p class="em">Tiada item dalam kotak TO-DO.</p>'
+  }</div>`;
+
+  html += todoBoxHtml;
+  if (otherItems.length) {
+    html += `<h3>Tugasan Lain</h3>${otherItems.map(taskRowHtml).join('')}`;
+  } else if (!todoItems.length) {
+    html += '<p class="em">Tiada tugasan hari ini. Tekan + untuk tambah.</p>';
+  }
+  if (!isToday) {
+    html += '<button class="lk" data-a="tod">Pergi ke hari ini</button>';
+  }
+  return html;
+}
+
+function renderWeekView() {
+  const monday = addDays(cur, -((parseDate(cur).getDay() + 6) % 7));
+  let html = `<div class="hd"><button class="ic" data-a="pw">‹</button><div class="tt"><b>Minggu</b><small>${formatFullDate(monday)} – ${formatFullDate(addDays(monday, 6))}</small></div><button class="ic" data-a="nw">›</button></div>`;
+
+  for (let i = 0; i < 7; i += 1) {
+    const dateStr = addDays(monday, i);
+    const list = tasksOn(dateStr);
+    const doneCount = list.filter((t) => isTaskDone(t, dateStr)).length;
+    const d = parseDate(dateStr);
+    const holidays = holidaysOn(dateStr);
+    const widthPct = list.length ? (doneCount / list.length) * 100 : 0;
+    const holidayNote = holidays.length ? ' · Cuti' : '';
+    const todayClass = dateStr === todayStr() ? ' td' : '';
+
+    html += `<button class="wk${todayClass}" data-a="go" data-s="${dateStr}"><span><b>${DAY_NAMES[d.getDay()]}</b><small>${d.getDate()} ${MONTH_NAMES[d.getMonth()]}${holidayNote}</small></span><span class="pg"><i style="width:${widthPct}%"></i></span><em>${doneCount}/${list.length}</em></button>`;
+  }
+  return html;
+}
+
+function renderAllView() {
+  let html = '<div class="hd"><div class="tt" style="margin:0 auto"><b>Semua tugasan</b></div></div>';
+  if (!tasks.length) {
+    return `${html}<p class="em">Belum ada tugasan.</p>`;
+  }
+
+  const groups = [['d', 'Harian'], ['w', 'Mingguan'], ['o', 'Sekali sahaja']];
+  groups.forEach(([key, label]) => {
+    const list = tasks.filter((t) => t.r === key);
+    if (!list.length) {
+      return;
+    }
+    html += `<h3>${label}</h3>`;
+    html += list.map((t) => {
+      const freqText = key === 'w'
+        ? `Setiap ${DAY_NAMES[t.dow]}`
+        : key === 'o'
+          ? formatFullDate(t.date)
+          : 'Setiap hari';
+      const timeText = t.time ? ` · ${escapeHtml(t.time)}` : '';
+      const isArmed = arm === t.id;
+      return `<div class="it"><span class="tx">${escapeHtml(t.t)}<small>${freqText}${timeText}</small></span><button class="del${isArmed ? ' on' : ''}" data-a="del" data-id="${t.id}">${isArmed ? 'Pasti?' : 'Padam'}</button></div>`;
+    }).join('');
+  });
+
+  return html;
+}
+
+/* ---- Modul tambahan ---- */
+const CLASSES = ['KTL1', 'KTL2', 'KTL3', 'TTL4', 'TTL5', 'TTL6', 'TTL7', 'TTL8', 'TTL9', 'TTL10'];
+const WEEKS = Array.from({ length: 18 }, (_, idx) => idx + 1);
+const HOURS = Array.from({ length: 12 }, (_, idx) => idx + 1);
+const MINUTES = Array.from({ length: 12 }, (_, idx) => pad2(idx * 5));
+
+const makeId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+
+const selectHtml = (id, arr, selectedVal, labelFn) => {
+  const opts = arr.map((item) => {
+    const isSel = String(item) === String(selectedVal) ? ' selected' : '';
+    const text = labelFn ? labelFn(item) : item;
+    return `<option value="${item}"${isSel}>${text}</option>`;
+  }).join('');
+  return `<select id="${id}">${opts}</select>`;
+};
+
+const timeSelectHtml = (id) => {
+  return `<span class="tm">${selectHtml(`${id}h`, HOURS, 8)}${selectHtml(`${id}m`, MINUTES, '00')}${selectHtml(`${id}p`, ['AM', 'PM'], 'AM')}</span>`;
+};
+
+const readTimeSelect = (id) => `${$(`#${id}h`).value}:${$(`#${id}m`).value} ${$(`#${id}p`).value}`;
+
+const toMinutes = (timeStr) => {
+  const [h, m, p] = String(timeStr).split(/[: ]/);
+  return (Number(h) % 12) * 60 + Number(m) + (p === 'PM' ? 720 : 0);
+};
+
+const getVal = (id) => {
+  const el = $(`#${id}`);
+  return el ? el.value : '';
+};
+
+const weekLabel = (w) => `Minggu ${w}`;
+
+const getWeek1Monday = () => {
+  const start = extra.start || '2026-12-14';
+  return addDays(start, -((parseDate(start).getDay() + 6) % 7));
+};
+
+// Cuti pertengahan semester: satu minggu kalendar yang TIDAK dikira sebagai minggu semester
+const DEFAULT_BREAK_START = '2027-02-15';
+const getBreakMonday = () => {
+  const raw = extra.breakStart === undefined ? DEFAULT_BREAK_START : extra.breakStart;
+  return raw ? addDays(raw, -((parseDate(raw).getDay() + 6) % 7)) : '';
+};
+const isBreakDate = (dateStr) => {
+  const b = getBreakMonday();
+  return Boolean(b) && dateStr >= b && dateStr <= addDays(b, 6);
+};
+// Tarikh Isnin bagi Minggu semester n (melangkau minggu cuti pertengahan)
+const weekStart = (n) => {
+  const start = addDays(getWeek1Monday(), (n - 1) * 7);
+  const b = getBreakMonday();
+  return b && start >= b ? addDays(start, 7) : start;
+};
+
+const getWeekForDate = (dateStr) => {
+  const w1 = getWeek1Monday();
+  if (!w1) {
+    return 0;
+  }
+  const raw = Math.floor(Math.round((parseDate(dateStr) - parseDate(w1)) / 86400000) / 7) + 1;
+  const b = getBreakMonday();
+  if (b && dateStr >= b) {
+    return isBreakDate(dateStr) ? 0 : raw - 1;
+  }
+  return raw;
+};
+
+const getCurrentWeek = () => getWeekForDate(todayStr());
+
+// Minggu lalai untuk borang dan paparan: minggu semasa, atau minggu selepas cuti jika sedang bercuti
+const defaultWeek = () => {
+  const t = todayStr();
+  if (isBreakDate(t)) {
+    return Math.min(18, getWeekForDate(addDays(getBreakMonday(), 7)));
+  }
+  return Math.min(18, Math.max(1, getCurrentWeek()));
+};
+
+// Minggu cuti pertengahan boleh dilihat dalam tab Mingguan (nilai khas), supaya kelas ganti pada minggu itu tidak hilang
+const BREAK_VIEW = 99;
+const weekSequence = () => {
+  const bm = getBreakMonday();
+  const seq = [];
+  WEEKS.forEach((n) => {
+    if (bm && weekStart(n) === addDays(bm, 7)) {
+      seq.push(BREAK_VIEW);
+    }
+    seq.push(n);
+  });
+  return seq;
+};
+
+// Rekod Kelas Ganti yang membatalkan kelas `cls` pada tarikh `dateStr`
+const findCancel = (cls, dateStr) => extra.ganti.find((g) => g.c === cls && g.cd === dateStr);
+
+const getWeekStatusLabel = (dateStr) => {
+  if (isBreakDate(dateStr)) {
+    return 'Cuti Pertengahan Semester';
+  }
+  const wk = getWeekForDate(dateStr);
+  const w1 = getWeek1Monday();
+  if (wk >= 1 && wk <= 18) {
+    return `Minggu ${wk}`;
+  }
+  if (wk < 1) {
+    return `Pra-Semester (Minggu 1: ${formatShortDate(w1)})`;
+  }
+  return `Tamat Semester (Minggu ${wk})`;
+};
+
+const deleteBtnHtml = (key, id) => {
+  const isArmed = arm === id;
+  return `<button class="del${isArmed ? ' on' : ''}" data-x="del" data-k="${key}" data-id="${id}">${isArmed ? 'Pasti?' : 'Padam'}</button>`;
+};
+
+const sectionHeaderHtml = (title) => `<div class="hd"><div class="tt" style="margin:0 auto"><b>${title}</b></div></div>`;
+
+const formBoxHtml = (title, body, key) => {
+  return `<details class="fm"><summary>+ ${title}</summary>${body}<p class="er" id="er"></p><button class="sv" data-x="save" data-k="${key}">Simpan</button></details>`;
+};
+
+const fieldHtml = (label, control) => `<label class="fl">${label}${control}</label>`;
+
+const MODULES = [
+  ['todo', 'To-Do'],
+  ['sem', 'Semester'],
+  ['wk', 'Mingguan'],
+  ['gt', 'Kelas Ganti'],
+  ['ab', 'Ketidakhadiran'],
+  ['cu', 'Cuti'],
+  ['pr', 'Program/Aktiviti'],
+  ['ad', 'Aduan']
+];
+
+const moduleBarHtml = () => {
+  const btns = MODULES.map(([key, label]) => {
+    return `<button data-x="m" data-m="${key}" class="${mod === key ? 'on' : ''}">${label}</button>`;
+  }).join('');
+  return `<div class="mb">${btns}</div>`;
+};
+
+/* ---- Sandaran data: import ---- */
+let importMsg = { t: '', err: false };
+let pendingImport = null;
+
+// Buang < > " daripada semua teks dalam fail import supaya tidak boleh menyuntik HTML
+const stripUnsafe = (val) => {
+  if (typeof val === 'string') {
+    return val.replace(/[<>"]/g, '');
+  }
+  if (Array.isArray(val)) {
+    return val.map(stripUnsafe);
+  }
+  if (val && typeof val === 'object') {
+    return Object.fromEntries(Object.entries(val).map(([k, v]) => [k, stripUnsafe(v)]));
+  }
+  return val;
+};
+
+const RECORD_SHAPES = {
+  sched: { w: 'number', d: 'number', t: 'string', c: 'string', p: 'string' },
+  ganti: { c: 'string', cw: 'number', cd: 'string', ct: 'string', cp: 'string', rw: 'number', rd: 'string', rt: 'string', rp: 'string' },
+  absen: { t: 'string', w: 'number', n: 'string', m: 'string' },
+  cuti: { d: 'string', n: 'number' },
+  prog: { n: 'string', d: 'string', t: 'string', p: 'string', c: 'string' },
+  aduan: { w: 'number', c: 'string', t: 'string', r: 'string', d: 'string' }
+};
+
+const isValidRecord = (key, rec) => {
+  if (!rec || typeof rec !== 'object' || Array.isArray(rec) || typeof rec.id !== 'string') {
+    return false;
+  }
+  if (key === 'absen' && !Array.isArray(rec.c)) {
+    return false;
+  }
+  return Object.entries(RECORD_SHAPES[key]).every(([field, type]) => typeof rec[field] === type);
+};
+
+const isValidTask = (t) => Boolean(t) && typeof t === 'object' && typeof t.id === 'string'
+  && typeof t.t === 'string' && ['d', 'w', 'o'].includes(t.r)
+  && typeof t.dow === 'number' && typeof t.date === 'string'
+  && typeof t.from === 'string' && typeof t.time === 'string';
+
+function parseBackup(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.tasks)) {
+    return null;
+  }
+  const rawX = data.x && typeof data.x === 'object' ? data.x : {};
+  const cleanX = {
+    start: typeof rawX.start === 'string' ? rawX.start : '',
+    ...(typeof rawX.breakStart === 'string' ? { breakStart: rawX.breakStart } : {}),
+    notes: rawX.notes && typeof rawX.notes === 'object' && !Array.isArray(rawX.notes) ? rawX.notes : {}
+  };
+  Object.keys(RECORD_SHAPES).forEach((key) => {
+    cleanX[key] = Array.isArray(rawX[key]) ? rawX[key].filter((rec) => isValidRecord(key, rec)) : [];
+  });
+  const cleanTasks = data.tasks.filter(isValidTask).map((t) => ({
+    ...t,
+    done: t.done && typeof t.done === 'object' && !Array.isArray(t.done) ? t.done : {}
+  }));
+  return { tasks: cleanTasks, x: cleanX };
+}
+
+function handleImportFile(file) {
+  pendingImport = null;
+  if (!file) {
+    return;
+  }
+  if (file.size > 3 * 1024 * 1024) {
+    importMsg = { t: 'Fail terlalu besar. Pilih fail sandaran Tugasan Tutor.', err: true };
+    render();
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = parseBackup(stripUnsafe(JSON.parse(String(reader.result))));
+      if (!parsed) {
+        throw new Error('format');
+      }
+      pendingImport = parsed;
+      const moduleCount = Object.keys(RECORD_SHAPES).reduce((sum, key) => sum + parsed.x[key].length, 0);
+      importMsg = {
+        t: `Fail sah: ${parsed.tasks.length} tugasan dan ${moduleCount} rekod modul. Data sedia ada dalam app ini akan diganti.`,
+        err: false
+      };
+    } catch (err) {
+      importMsg = { t: 'Fail ini bukan sandaran Tugasan Tutor yang sah.', err: true };
+    }
+    render();
+  };
+  reader.onerror = () => {
+    importMsg = { t: 'Fail tidak dapat dibaca.', err: true };
+    render();
+  };
+  reader.readAsText(file);
+}
+
+function applyPendingImport() {
+  if (!pendingImport) {
+    return;
+  }
+  tasks = pendingImport.tasks;
+  extra = pendingImport.x;
+  pendingImport = null;
+  arm = null;
+  persist();
+  importMsg = { t: `Data berjaya dipulihkan (${tasks.length} tugasan).`, err: false };
+  render();
+}
+
+/* ---- Muat semula versi terbaru: kosongkan cache app sahaja (tugasan dan data kekal) ---- */
+async function refreshApp() {
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+    }
+    if (window.caches) {
+      const keys = await window.caches.keys();
+      await Promise.all(keys.map((k) => window.caches.delete(k)));
+    }
+  } catch (err) {
+    // abaikan; muat semula tetap dibuat
+  }
+  window.location.reload();
+}
+
+/* ---- Import jadual kelas (PDF / Excel / CSV) ---- */
+// Fail dibaca di dalam telefon; hanya perpustakaan pembaca dimuat turun (sekali, perlu internet).
+const LIB_XLSX = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+const LIB_PDF = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+const LIB_PDF_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let schedDraft = null;
+let schedMsg = '';
+
+const loadScript = (url) => new Promise((resolve, reject) => {
+  const el = document.createElement('script');
+  el.src = url;
+  el.onload = resolve;
+  el.onerror = () => reject(new Error('lib'));
+  document.head.appendChild(el);
+});
+
+const DAY_LOOKUP = {
+  isnin: 1, selasa: 2, rabu: 3, khamis: 4, jumaat: 5, sabtu: 6, ahad: 0,
+  monday: 1, tuesday: 2, wednesday: 3, thursday: 4, friday: 5, saturday: 6, sunday: 0,
+  isn: 1, sel: 2, rab: 3, kha: 4, jum: 5, sab: 6, aha: 0,
+  mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6, sun: 0
+};
+const dayFromCell = (txt) => {
+  const key = String(txt).toLowerCase().replace(/[^a-z]/g, '');
+  return Object.prototype.hasOwnProperty.call(DAY_LOOKUP, key) ? DAY_LOOKUP[key] : null;
+};
+const dayFromLine = (txt) => {
+  const m = String(txt).match(/\b(isnin|selasa|rabu|khamis|jumaat|sabtu|ahad|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i);
+  return m ? DAY_LOOKUP[m[1].toLowerCase()] : null;
+};
+
+const toTime12 = (h, min, ap) => {
+  let hh = Number(h);
+  if (hh > 23 || Number(min) > 59) {
+    return '';
+  }
+  const word = (ap || '').toLowerCase();
+  let mer;
+  if (/pm|petang|malam|tengah/.test(word)) {
+    mer = 'PM';
+  } else if (/am|pagi/.test(word)) {
+    mer = 'AM';
+  } else {
+    mer = hh >= 12 || (hh >= 1 && hh <= 6) ? 'PM' : 'AM';
+  }
+  if (hh > 12) {
+    hh -= 12;
+  }
+  if (hh === 0) {
+    hh = 12;
+  }
+  return `${hh}:${min} ${mer}`;
+};
+
+// Ambil masa MULA yang pertama dalam teks (cth "8.00-10.00", "0800-1000", "2pm")
+const parseTimeText = (txt) => {
+  const s = String(txt);
+  let m = s.match(/\b(\d{1,2})\s*[:.]\s*(\d{2})\s*(am|pm|pagi|petang|tengah\s?hari|malam)?/i);
+  if (m) {
+    return toTime12(m[1], m[2], m[3]);
+  }
+  m = s.match(/\b(\d{1,2})\s*(am|pm)\b/i);
+  if (m) {
+    return toTime12(m[1], '00', m[2]);
+  }
+  m = s.match(/\b([01]\d|2[0-3])([0-5]\d)\s*[-–]\s*([01]\d|2[0-3])([0-5]\d)\b/);
+  return m ? toTime12(m[1], m[2], '') : '';
+};
+
+const classFromText = (txt) => {
+  const m = String(txt).match(/\b(KTL|TTL)\s*-?\s*(\d{1,2})\b/i);
+  if (!m) {
+    return '';
+  }
+  const code = `${m[1].toUpperCase()}${Number(m[2])}`;
+  return CLASSES.includes(code) ? code : '';
+};
+
+const venueFromText = (txt) => String(txt)
+  .replace(/\b(KTL|TTL)\s*-?\s*\d{1,2}\b/gi, ' ')
+  .replace(/\b\d{1,2}\s*[:.]\s*\d{2}\s*(am|pm|pagi|petang)?/gi, ' ')
+  .replace(/\b\d{1,2}\s*(am|pm)\b/gi, ' ')
+  .replace(/\b\d{4}\s*[-–]\s*\d{4}\b/g, ' ')
+  .replace(/\b(isnin|selasa|rabu|khamis|jumaat|sabtu|ahad|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/gi, ' ')
+  .replace(/[|]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .replace(/^[\s\-–,;:]+|[\s\-–,;:]+$/g, '')
+  .slice(0, 60);
+
+const isSkipCell = (c) => !c || /^[-–—.]+$/.test(c) || /^(rehat|break|lunch|makan)/i.test(c);
+const entryFrom = (d, t, text) => ({ d, t, c: classFromText(text), p: venueFromText(text) });
+
+// Satu jadual (baris x lajur) -> senarai kelas. Cuba tiga susun atur biasa.
+function parseTimetableRows(rawRows) {
+  const rows = rawRows.map((r) => r.map((c) => String(c == null ? '' : c).replace(/\s+/g, ' ').trim()));
+  const out = [];
+
+  // 1) hari di atas (lajur), masa di tepi (baris)
+  for (let i = 0; i < rows.length && !out.length; i += 1) {
+    const dayCols = rows[i].map((c, j) => [dayFromCell(c), j]).filter(([d]) => d !== null);
+    if (dayCols.length < 3) {
+      continue;
+    }
+    const dayIdx = new Set(dayCols.map(([, j]) => j));
+    for (let r = i + 1; r < rows.length; r += 1) {
+      let t = '';
+      rows[r].forEach((c, j) => {
+        if (!t && !dayIdx.has(j) && c.length <= 20) {
+          t = parseTimeText(c);
+        }
+      });
+      if (t) {
+        dayCols.forEach(([d, j]) => {
+          if (!isSkipCell(rows[r][j])) {
+            out.push(entryFrom(d, t, rows[r][j]));
+          }
+        });
+      }
+    }
+  }
+
+  // 2) masa di atas (lajur), hari di tepi (baris)
+  for (let i = 0; i < rows.length && !out.length; i += 1) {
+    const timeCols = rows[i].map((c, j) => [c.length <= 20 ? parseTimeText(c) : '', j]).filter(([t]) => t);
+    if (timeCols.length < 3) {
+      continue;
+    }
+    for (let r = i + 1; r < rows.length; r += 1) {
+      let d = null;
+      rows[r].forEach((c) => {
+        if (d === null) {
+          d = dayFromCell(c);
+        }
+      });
+      if (d !== null) {
+        timeCols.forEach(([t, j]) => {
+          if (!isSkipCell(rows[r][j])) {
+            out.push(entryFrom(d, t, rows[r][j]));
+          }
+        });
+      }
+    }
+  }
+
+  // 3) senarai: "Isnin" sebagai tajuk atau dalam baris yang sama dengan masa dan kelas
+  if (!out.length) {
+    let curDay = null;
+    rows.forEach((cells) => {
+      const text = cells.filter(Boolean).join(' ');
+      if (!text) {
+        return;
+      }
+      const d = dayFromLine(text);
+      if (d !== null) {
+        curDay = d;
+      }
+      const t = parseTimeText(text);
+      if (t && curDay !== null) {
+        out.push(entryFrom(curDay, t, text));
+      }
+    });
+  }
+  return out;
+}
+
+const finalizeEntries = (list) => {
+  const seen = new Set();
+  return list
+    .filter((e) => {
+      const key = `${e.d}|${e.t}|${e.c}|${e.p}`;
+      if (seen.has(key)) {
+        return false;
+      }
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => ((a.d + 6) % 7) - ((b.d + 6) % 7) || toMinutes(a.t) - toMinutes(b.t))
+    .map((e) => ({ ...e, on: Boolean(e.c) }));
+};
+
+async function tablesFromExcel(buf) {
+  if (!window.XLSX) {
+    await loadScript(LIB_XLSX);
+  }
+  const wb = window.XLSX.read(buf, { type: 'array' });
+  return wb.SheetNames.map((name) => window.XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: false, defval: '', dateNF: 'yyyy-mm-dd' }));
+}
+
+// PDF tidak simpan lajur kosong, jadi lajur disusun semula ikut kedudukan (x) tajuk hari
+function alignPdfRows(lineCells) {
+  const hi = lineCells.findIndex((cells) => cells.filter((c) => dayFromCell(c.s) !== null).length >= 3);
+  if (hi < 0) {
+    return lineCells.map((cells) => cells.map((c) => c.s));
+  }
+  const anchors = lineCells[hi].filter((c) => dayFromCell(c.s) !== null);
+  const firstX = anchors[0].x;
+  const spacing = anchors.length > 1 ? (anchors[anchors.length - 1].x - firstX) / (anchors.length - 1) : 100;
+  const rows = [['', ...anchors.map((c) => c.s)]];
+  lineCells.slice(hi + 1).forEach((cells) => {
+    const row = new Array(anchors.length + 1).fill('');
+    cells.forEach((c) => {
+      if (c.x < firstX - spacing * 0.5) {
+        row[0] = `${row[0]} ${c.s}`.trim();
+        return;
+      }
+      let best = 0;
+      anchors.forEach((a, k) => {
+        if (Math.abs(a.x - c.x) < Math.abs(anchors[best].x - c.x)) {
+          best = k;
+        }
+      });
+      row[best + 1] = `${row[best + 1]} ${c.s}`.trim();
+    });
+    const prev = rows[rows.length - 1];
+    if (!row[0] && rows.length > 1 && prev[0]) {
+      row.forEach((val, k) => {
+        prev[k] = `${prev[k]} ${val}`.trim();
+      });
+    } else {
+      rows.push(row);
+    }
+  });
+  return rows;
+}
+
+async function tablesFromPdf(buf) {
+  if (!window.pdfjsLib) {
+    await loadScript(LIB_PDF);
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIB_PDF_WORKER;
+  }
+  const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+  const tables = [];
+  for (let p = 1; p <= pdf.numPages; p += 1) {
+    const page = await pdf.getPage(p);
+    const content = await page.getTextContent();
+    const items = content.items
+      .filter((it) => it.str && it.str.trim())
+      .map((it) => ({ s: it.str.trim(), x: it.transform[4], y: it.transform[5], w: it.width || 0 }))
+      .sort((a, b) => b.y - a.y || a.x - b.x);
+    const lines = [];
+    items.forEach((it) => {
+      const last = lines[lines.length - 1];
+      if (last && Math.abs(last.y - it.y) <= 4) {
+        last.items.push(it);
+      } else {
+        lines.push({ y: it.y, items: [it] });
+      }
+    });
+    const lineCells = lines.map((ln) => {
+      ln.items.sort((a, b) => a.x - b.x);
+      const cells = [];
+      let lastEnd = null;
+      ln.items.forEach((it) => {
+        if (cells.length && lastEnd !== null && it.x - lastEnd <= 6) {
+          cells[cells.length - 1].s += ` ${it.s}`;
+        } else {
+          cells.push({ s: it.s, x: it.x });
+        }
+        lastEnd = it.x + it.w;
+      });
+      return cells;
+    });
+    tables.push(alignPdfRows(lineCells));
+  }
+  return tables;
+}
+
+// ---- Maklumat minggu semester (tarikh, cuti pertengahan, nota) daripada fail ----
+const MON3 = { jan: 1, feb: 2, mac: 3, mar: 3, apr: 4, mei: 5, may: 5, jun: 6, jul: 7, ogo: 8, aug: 8, sep: 9, okt: 10, oct: 10, nov: 11, dis: 12, dec: 12 };
+const MONTH_RE = '(jan(?:uari|uary)?|feb(?:ruari|ruary)?|mac|mar(?:ch)?|apr(?:il)?|mei|may|jun(?:e)?|jul(?:ai|y)?|ogo(?:s|st)?|aug(?:ust)?|sep(?:t(?:ember)?)?|okt(?:ober)?|oct(?:ober)?|nov(?:ember)?|dis(?:ember)?|dec(?:ember)?)';
+
+const isoDate = (y, m, d) => {
+  const dt = new Date(y, m - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d ? toDateStr(dt) : '';
+};
+const guessYear = (month) => {
+  const base = parseDate(getWeek1Monday());
+  return month >= base.getMonth() + 1 ? base.getFullYear() : base.getFullYear() + 1;
+};
+const DATE_PATTERNS = [
+  /\b\d{4}-\d{2}-\d{2}\b/g,
+  /\b\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4}\b/g,
+  new RegExp(`\\b\\d{1,2}\\s*[-–]\\s*\\d{1,2}\\s*${MONTH_RE}\\b\\.?\\s*(?:\\d{4})?`, 'gi'),
+  new RegExp(`\\b\\d{1,2}\\s*${MONTH_RE}\\b\\.?,?\\s*(?:\\d{4})?`, 'gi')
+];
+
+// Cari tarikh dalam teks (hari dahulu: 14/12/2026, 14 Dis 2026, 14 - 20 Dis, 2026-12-14)
+const findDates = (txt) => {
+  const s = String(txt);
+  const found = [];
+  const add = (index, iso) => {
+    if (iso) {
+      found.push({ index, iso });
+    }
+  };
+  let m;
+  const reIso = /\b(\d{4})-(\d{2})-(\d{2})\b/g;
+  while ((m = reIso.exec(s))) {
+    add(m.index, isoDate(Number(m[1]), Number(m[2]), Number(m[3])));
+  }
+  const reNum = /\b(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})\b/g;
+  while ((m = reNum.exec(s))) {
+    const y = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
+    add(m.index, isoDate(y, Number(m[2]), Number(m[1])) || isoDate(y, Number(m[1]), Number(m[2])));
+  }
+  const reRange = new RegExp(`\\b(\\d{1,2})\\s*[-–]\\s*\\d{1,2}\\s*${MONTH_RE}\\b\\.?\\s*(\\d{4})?`, 'gi');
+  while ((m = reRange.exec(s))) {
+    const mo = MON3[m[2].slice(0, 3).toLowerCase()];
+    add(m.index, isoDate(m[3] ? Number(m[3]) : guessYear(mo), mo, Number(m[1])));
+  }
+  const reName = new RegExp(`\\b(\\d{1,2})\\s*${MONTH_RE}\\b\\.?,?\\s*(\\d{4})?`, 'gi');
+  while ((m = reName.exec(s))) {
+    const mo = MON3[m[2].slice(0, 3).toLowerCase()];
+    add(m.index, isoDate(m[3] ? Number(m[3]) : guessYear(mo), mo, Number(m[1])));
+  }
+  return found.sort((a, b) => a.index - b.index);
+};
+const stripDates = (txt) => DATE_PATTERNS.reduce((acc, re) => acc.replace(re, ' '), String(txt));
+
+// Baca baris jadual semester: "Minggu N + tarikh + catatan" dan "Cuti pertengahan semester + tarikh"
+function parseWeeksFromRows(rawRows, acc) {
+  rawRows.forEach((r) => {
+    const text = r.map((c) => String(c == null ? '' : c).replace(/\s+/g, ' ').trim()).filter(Boolean).join(' ');
+    if (!text) {
+      return;
+    }
+    const dates = findDates(text);
+    if (dates.length && /cuti[^|]*?(pertengahan|mid)|mid[\s-]?sem[a-z]*\s*(break|holiday)/i.test(text) && !/\b(?:minggu|week)\s*\d/i.test(text)) {
+      acc.brk = acc.brk || dates[0].iso;
+      return;
+    }
+    const wm = text.match(/\b(?:minggu|mgu|week|wk)\s*\.?\s*(\d{1,2})\b/i);
+    if (!wm || !dates.length) {
+      return;
+    }
+    const n = Number(wm[1]);
+    if (n < 1 || n > 18 || acc.starts[n]) {
+      return;
+    }
+    acc.starts[n] = dates[0].iso;
+    const rest = stripDates(text.replace(wm[0], ' '))
+      .replace(/[|]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/^[\s\-–,;:()]+|[\s\-–,;:()]+$/g, '');
+    if (rest.length >= 3 && !/\b(KTL|TTL)\s*\d/i.test(rest) && !parseTimeText(rest)) {
+      acc.notes[n] = rest.slice(0, 60);
+    }
+  });
+  return acc;
+}
+
+// Tarikh mula Minggu 1; dan cuti pertengahan jika ada jurang 2 minggu antara dua minggu berturutan
+function finishWeeks(acc) {
+  const w1 = acc.starts[1] || '';
+  let brk = acc.brk || '';
+  if (!brk) {
+    for (let n = 1; n < 18 && !brk; n += 1) {
+      if (acc.starts[n] && acc.starts[n + 1]
+        && Math.round((parseDate(acc.starts[n + 1]) - parseDate(acc.starts[n])) / 86400000) === 14) {
+        brk = addDays(acc.starts[n], 7);
+      }
+    }
+  }
+  return {
+    start: w1 ? { date: w1, on: true } : null,
+    brk: brk ? { date: brk, on: true } : null,
+    notes: Object.keys(acc.notes).map(Number).sort((a, b) => a - b).map((n) => ({ n, text: acc.notes[n], on: true }))
+  };
+}
+
+async function handleScheduleFile(file) {
+  if (!file) {
+    return;
+  }
+  schedMsg = '';
+  schedDraft = { loading: true, name: file.name };
+  render();
+  try {
+    if (file.size > 10 * 1024 * 1024) {
+      throw new Error('size');
+    }
+    const buf = await file.arrayBuffer();
+    const isPdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+    const tables = isPdf ? await tablesFromPdf(buf) : await tablesFromExcel(buf);
+    const items = finalizeEntries(tables.flatMap(parseTimetableRows));
+    const weeks = finishWeeks(tables.reduce((acc, t) => parseWeeksFromRows(t, acc), { brk: '', starts: {}, notes: {} }));
+    const hasWeeks = Boolean(weeks.start || weeks.brk || weeks.notes.length);
+    schedDraft = items.length || hasWeeks
+      ? { items, weeks, scope: 0, name: file.name }
+      : { err: 'Tiada kelas atau tarikh minggu dapat dikesan dalam fail ini. Cuba fail Excel, atau hantar contoh jadual kepada pembangun untuk disesuaikan.', name: file.name };
+  } catch (err) {
+    schedDraft = {
+      err: err && err.message === 'lib'
+        ? 'Pembaca fail tidak dapat dimuat turun. Semak sambungan internet dan cuba lagi.'
+        : 'Fail tidak dapat dibaca. Pastikan ia fail PDF atau Excel yang sah (bukan gambar imbasan).',
+      name: file.name
+    };
+  }
+  render();
+}
+
+function scheduleDraftHtml(d) {
+  if (d.loading) {
+    return `<p class="sm">Membaca ${escapeHtml(d.name)}…</p>`;
+  }
+  if (d.err) {
+    return `<p class="er">${escapeHtml(d.err)}</p>`;
+  }
+  const w = d.weeks;
+  const chk = (key, on, label, n) => `<label class="ck" style="display:flex"><input type="checkbox" data-draft="${key}"${n === undefined ? '' : ` data-n="${n}"`} ${on ? 'checked' : ''}><span>${label}</span></label>`;
+  let weeksHtml = '';
+  if (w.start || w.brk || w.notes.length) {
+    weeksHtml = '<h3>Semester</h3>'
+      + (w.start ? chk('wk-start', w.start.on, `Minggu 1 mula ${formatFullDate(w.start.date)}`) : '')
+      + (w.brk ? chk('wk-break', w.brk.on, `Cuti pertengahan semester mula ${formatFullDate(w.brk.date)}`) : '')
+      + w.notes.map((x) => chk('wk-note', x.on, `Minggu ${x.n}: ${escapeHtml(x.text)}`, x.n)).join('');
+  }
+  const rowsHtml = d.items.map((it, i) => `<div class="rw" style="flex-wrap:wrap"><label class="ck"><input type="checkbox" data-draft="on" data-i="${i}" ${it.on ? 'checked' : ''}><b>${DAY_NAMES[it.d]} · ${it.t}</b></label><select class="dr" data-draft="c" data-i="${i}"><option value="">Pilih kelas</option>${CLASSES.map((c) => `<option${c === it.c ? ' selected' : ''}>${c}</option>`).join('')}</select><input class="dr" type="text" data-draft="p" data-i="${i}" value="${escapeHtml(it.p)}" placeholder="Tempat" maxlength="60"></div>`).join('');
+  const classesHtml = d.items.length
+    ? `<h3>Kelas (Mingguan)</h3>${fieldHtml('Untuk minggu', selectHtml('dscope', [0, ...WEEKS], d.scope, (x) => (x ? weekLabel(x) : 'Semua minggu')))}<p class="sm">${d.items.length} baris dijumpai. Tanda baris yang betul dan pastikan kelas dipilih.</p>${rowsHtml}`
+    : '<p class="sm">Tiada kelas dikesan dalam fail ini.</p>';
+  return `${weeksHtml}${classesHtml}<p class="er" id="drerr"></p><button class="sv" data-x="sch-confirm">Simpan ke Semester dan Mingguan</button><button class="del" data-x="sch-cancel" style="width:100%">Batal</button>`;
+}
+
+function scheduleImportHtml() {
+  const msg = schedMsg ? `<p class="ok">${escapeHtml(schedMsg)}</p>` : '';
+  return `<div class="fm"><b style="color:var(--ac)">Import Jadual Semester (PDF / Excel)</b><p class="sm">Pilih fail jadual (.pdf, .xlsx, .xls atau .csv). App cuba isi <b>Semester</b> (tarikh minggu, cuti pertengahan, nota) dan <b>Mingguan</b> (kelas) serentak. Awak semak dulu sebelum disimpan.</p><button class="sv" data-x="sch-pick">Pilih fail jadual</button><input type="file" id="schfile" accept=".pdf,.xlsx,.xls,.csv,application/pdf" hidden>${msg}${schedDraft ? scheduleDraftHtml(schedDraft) : ''}</div>`;
+}
+
+function confirmScheduleDraft() {
+  if (!schedDraft || !schedDraft.items) {
+    return;
+  }
+  const errEl = $('#drerr');
+  const fail = (text) => {
+    if (errEl) {
+      errEl.textContent = text;
+    }
+  };
+  const w = schedDraft.weeks || { start: null, brk: null, notes: [] };
+  const picked = schedDraft.items.filter((it) => it.on);
+  const weekChanges = (w.start && w.start.on) || (w.brk && w.brk.on) || w.notes.some((x) => x.on);
+  if (!picked.length && !weekChanges) {
+    fail('Tiada apa-apa ditanda untuk disimpan.');
+    return;
+  }
+  if (picked.some((it) => !it.c)) {
+    fail('Pilih kelas untuk semua baris yang ditanda.');
+    return;
+  }
+  const parts = [];
+  if (w.start && w.start.on) {
+    extra.start = w.start.date;
+    parts.push('Minggu 1 mula ' + formatShortDate(w.start.date));
+  }
+  if (w.brk && w.brk.on) {
+    extra.breakStart = w.brk.date;
+    parts.push('cuti pertengahan ' + formatShortDate(w.brk.date));
+  }
+  const notes = w.notes.filter((x) => x.on);
+  notes.forEach((x) => {
+    extra.notes[x.n] = x.text;
+  });
+  if (notes.length) {
+    parts.push(`${notes.length} nota minggu`);
+  }
+  let added = 0;
+  picked.forEach((it) => {
+    const dup = extra.sched.some((e) => e.w === schedDraft.scope && e.d === it.d && e.t === it.t && e.c === it.c);
+    if (!dup) {
+      extra.sched.push({ id: makeId(), w: schedDraft.scope, d: it.d, t: it.t, c: it.c, p: it.p.trim() });
+      added += 1;
+    }
+  });
+  if (picked.length) {
+    parts.push(`${added} kelas ditambah ke Mingguan`);
+  }
+  persist();
+  schedDraft = null;
+  schedMsg = `Disimpan: ${parts.join(', ')}.`;
+  render();
+}
+
+function renderSemesterView() {
+  const w1 = getWeek1Monday();
+  const cw = getCurrentWeek();
+  let html = sectionHeaderHtml('Jadual Semester') + fieldHtml(
+    'Tarikh mula semester (Minggu 1)',
+    `<input type="date" data-x="sd" value="${extra.start || '2026-12-14'}">`
+  ) + fieldHtml(
+    'Cuti pertengahan semester (tarikh mula, 7 hari; kosongkan jika tiada)',
+    `<input type="date" data-x="bd" value="${extra.breakStart === undefined ? DEFAULT_BREAK_START : extra.breakStart}">`
+  ) + scheduleImportHtml();
+
+  if (cw >= 1 && cw <= 18) {
+    html += `<p class="sm">Sekarang: <b>Minggu ${cw}</b></p>`;
+  }
+
+  WEEKS.forEach((wkNum) => {
+    const d0 = w1 ? weekStart(wkNum) : '';
+    const d1 = w1 ? addDays(d0, 6) : '';
+    const wkHolidays = w1 ? PUBLIC_HOLIDAYS.filter((p) => p.date >= d0 && p.date <= d1) : [];
+    const rangeText = w1 ? `${formatShortDate(d0)} – ${formatShortDate(d1)}` : 'Isi tarikh mula dahulu';
+    const holidayLine = wkHolidays.length
+      ? `<small>Cuti: ${wkHolidays.map((x) => escapeHtml(x.name)).join(', ')}</small>`
+      : '';
+    const curClass = wkNum === cw ? ' cw' : '';
+    const wkClasses = extra.sched.filter((e) => !e.w || e.w === wkNum).length;
+    const wkGanti = d0 ? extra.ganti.filter((g) => (g.cd >= d0 && g.cd <= d1) || (g.rd >= d0 && g.rd <= d1)).length : 0;
+    const classLine = wkClasses || wkGanti
+      ? `<small>${wkClasses} kelas${wkGanti ? ` · ${wkGanti} ganti/batal` : ''}</small>`
+      : '';
+    const bm = getBreakMonday();
+    if (bm && d0 && d0 === addDays(bm, 7)) {
+      const bHol = PUBLIC_HOLIDAYS.filter((p) => p.date >= bm && p.date <= addDays(bm, 6));
+      const bHolLine = bHol.length ? `<small>Cuti: ${bHol.map((x) => escapeHtml(x.name)).join(', ')}</small>` : '';
+      html += `<div class="rw brk${isBreakDate(todayStr()) ? ' cw' : ''}"><span class="tx"><b>Cuti Pertengahan Semester</b><small>${formatShortDate(bm)} – ${formatShortDate(addDays(bm, 6))} · tidak dikira sebagai minggu semester</small>${bHolLine}</span></div>`;
+    }
+
+    html += `<div class="rw${curClass}"><span class="tx"><b>Minggu ${wkNum}</b><small>${rangeText}</small>${holidayLine}${classLine}</span><input class="nt" data-x="note" data-w="${wkNum}" placeholder="Nota" maxlength="60" value="${escapeHtml(extra.notes[wkNum] || '')}"></div>`;
+  });
+
+  const pendingButtons = pendingImport
+    ? '<button class="sv" data-x="import-confirm">Ganti data semasa dengan fail ini</button><button class="del" data-x="import-cancel" style="width:100%">Batal</button>'
+    : '';
+  html += `<div class="fm"><b style="color:var(--ac)">Sandaran Data (JSON)</b><p class="sm">Muat turun salinan data, atau pulihkan daripada fail sandaran.</p><button class="sv" data-x="export">Muat Turun Sandaran JSON</button><button class="sv" data-x="import-pick" style="margin-top:8px;background:var(--acs);color:var(--ac)">Import Sandaran JSON</button><input type="file" id="imp" accept="application/json,.json" hidden><p class="${importMsg.err ? 'er' : 'ok'}" id="ok">${escapeHtml(importMsg.t)}</p>${pendingButtons}<button class="del" data-x="refresh-app" style="width:100%;margin-top:8px">Muat semula versi terbaru (data kekal)</button><p class="sm" style="margin:8px 0 0">Versi app: ${APP_VERSION}</p></div>`;
+  return html;
+}
+
+function renderWeeklyScheduleView() {
+  if (!wsel) {
+    wsel = isBreakDate(todayStr()) ? BREAK_VIEW : defaultWeek();
+  }
+  const isBreakView = wsel === BREAK_VIEW;
+  const w1 = getWeek1Monday();
+  const viewStart = isBreakView ? getBreakMonday() : weekStart(wsel);
+  let clsCount = 0;
+  let altCount = 0;
+  let prgCount = 0;
+
+  const weekRange = w1
+    ? `${formatShortDate(viewStart)} – ${formatShortDate(addDays(viewStart, 6))}`
+    : 'Isi tarikh mula di tab Semester';
+  const titleText = isBreakView ? 'Cuti Pertengahan Semester' : `Minggu ${wsel}`;
+
+  let html = `<div class="hd"><button class="ic" data-x="pw">‹</button><div class="tt"><b>${titleText}</b><small>${weekRange}</small></div><button class="ic" data-x="nw">›</button></div>`;
+  html += formBoxHtml(
+    'Tambah kelas',
+    fieldHtml('Minggu', selectHtml('sw', [0, ...WEEKS], 0, (x) => (x ? weekLabel(x) : 'Semua minggu')))
+    + fieldHtml('Hari', selectHtml('sy', [1, 2, 3, 4, 5, 6, 0], 1, (idx) => DAY_NAMES[idx]))
+    + fieldHtml('Kelas', selectHtml('sc', CLASSES, 'KTL1'))
+    + fieldHtml('Waktu', timeSelectHtml('st'))
+    + fieldHtml('Tempat', '<input type="text" id="sp" maxlength="60">'),
+    'sched'
+  );
+  html += scheduleImportHtml();
+
+  let body = '';
+  for (let i = 0; i < 7; i += 1) {
+    const dayIdx = (i + 1) % 7;
+    const dateStr = w1 ? addDays(viewStart, i) : '';
+    const progList = dateStr ? extra.prog.filter((p) => p.d === dateStr) : [];
+    const holidays = dateStr ? holidaysOn(dateStr) : [];
+    const slots = [];
+    const matchedCancels = new Set();
+
+    // kelas biasa (tiada kelas biasa semasa cuti pertengahan); yang dibatalkan ditanda
+    if (!isBreakView) {
+      extra.sched
+        .filter((e) => e.d === dayIdx && (!e.w || e.w === wsel))
+        .forEach((e) => {
+          const canc = dateStr ? findCancel(e.c, dateStr) : null;
+          if (canc) {
+            matchedCancels.add(canc.id);
+            altCount += 1;
+            const moved = canc.rd ? ` · diganti ${formatShortDate(canc.rd)}, ${canc.rt}` : '';
+            slots.push({ m: toMinutes(e.t), html: `<div class="rw bt"><span class="tx"><b style="text-decoration:line-through">${e.t} · ${e.c}</b><small>Dibatalkan${moved}</small></span></div>` });
+          } else {
+            clsCount += 1;
+            const repeatNote = e.w ? '' : ' · setiap minggu';
+            slots.push({ m: toMinutes(e.t), html: `<div class="rw"><span class="tx"><b>${e.t} · ${e.c}</b><small>${escapeHtml(e.p)}${repeatNote}</small></span>${deleteBtnHtml('sched', e.id)}</div>` });
+          }
+        });
+    }
+
+    // kelas ganti pada tarikh ini masuk dalam jadual mengikut masa
+    extra.ganti.filter((g) => dateStr && g.rd === dateStr).forEach((g) => {
+      clsCount += 1;
+      altCount += 1;
+      slots.push({ m: toMinutes(g.rt), html: `<div class="rw cw"><span class="tx"><b>${g.rt} · ${g.c} <span class="ph-tag">GANTI</span></b><small>${escapeHtml(g.rp)} · ganti kelas ${formatShortDate(g.cd)}</small></span></div>` });
+    });
+
+    // pembatalan yang tiada kelas biasa padanannya dalam jadual
+    extra.ganti.filter((g) => dateStr && g.cd === dateStr && !matchedCancels.has(g.id)).forEach((g) => {
+      altCount += 1;
+      slots.push({ m: toMinutes(g.ct), html: `<div class="rw bt"><span class="tx"><b>${g.ct} · ${g.c} (dibatalkan)</b><small>Diganti ${formatShortDate(g.rd)}, ${g.rt}</small></span></div>` });
+    });
+
+    prgCount += progList.length;
+    slots.sort((a, b) => a.m - b.m);
+
+    body += `<h3>${DAY_NAMES[dayIdx]}${dateStr ? ` · ${formatShortDate(dateStr)}` : ''}</h3>`;
+    if (holidays.length) {
+      body += holidays.map(holidayCardHtml).join('');
+    }
+    if (!slots.length && !progList.length && !holidays.length) {
+      body += '<p class="sm">–</p>';
+    }
+    body += slots.map((x) => x.html).join('');
+    progList.forEach((p) => {
+      body += `<div class="rw cw"><span class="tx"><b>${escapeHtml(p.n)} (program)</b><small>${p.t} · ${escapeHtml(p.p)}</small></span></div>`;
+    });
+  }
+
+  html += `<p class="sm">Ringkasan: <b>${clsCount}</b> kelas · <b>${altCount}</b> ganti/batal · <b>${prgCount}</b> program</p>${body}`;
+  return html;
+}
+
+function renderGantiView() {
+  const defaultWk = defaultWeek();
+  const blockHtml = (prefix, title) => {
+    const classField = prefix === 'c' ? fieldHtml('Kelas', selectHtml('fc', CLASSES, 'KTL1')) : '';
+    return `<h3>${title}</h3>${classField}`
+      + fieldHtml('Minggu', selectHtml(`f${prefix}w`, WEEKS, defaultWk, weekLabel))
+      + fieldHtml('Tarikh', `<input type="date" id="f${prefix}d">`)
+      + fieldHtml('Waktu', timeSelectHtml(`f${prefix}t`))
+      + fieldHtml('Tempat', `<input type="text" id="f${prefix}p" maxlength="60">`);
+  };
+
+  let html = sectionHeaderHtml('Kelas Ganti') + formBoxHtml(
+    'Tambah kelas ganti',
+    blockHtml('c', 'Kelas yang dibatalkan') + blockHtml('r', 'Digantikan pada'),
+    'ganti'
+  );
+
+  html += '<p class="sm">Jadual Mingguan dikemas kini sendiri: kelas yang dibatalkan ditanda, dan kelas ganti muncul pada tarikh gantian.</p>';
+
+  if (!extra.ganti.length) {
+    return `${html}<p class="em">Belum ada rekod.</p>`;
+  }
+
+  extra.ganti
+    .slice()
+    .sort((a, b) => a.cw - b.cw)
+    .forEach((g) => {
+      html += `<div class="rw"><span class="tx"><b>${g.c}</b><small>Batal: ${weekLabel(g.cw)} · ${formatOptionalDate(g.cd)} · ${g.ct} · ${escapeHtml(g.cp)}</small><small>Ganti: ${weekLabel(g.rw)} · ${formatOptionalDate(g.rd)} · ${g.rt} · ${escapeHtml(g.rp)}</small></span>${deleteBtnHtml('ganti', g.id)}</div>`;
+    });
+
+  return html;
+}
+
+function renderAttendanceView() {
+  const isKuliah = sub !== 't';
+  const classSubset = isKuliah ? CLASSES.slice(0, 3) : CLASSES.slice(3);
+  const defaultWk = defaultWeek();
+  const checksHtml = classSubset
+    .map((clsName) => `<label class="ck"><input type="checkbox" class="ac" value="${clsName}">${clsName}</label>`)
+    .join('');
+
+  let html = sectionHeaderHtml('Ketidakhadiran Pelajar')
+    + `<div class="seg"><button data-x="sub" data-s="k" class="${isKuliah ? 'on' : ''}">Kuliah</button><button data-x="sub" data-s="t" class="${isKuliah ? '' : 'on'}">Tutor</button></div>`
+    + formBoxHtml(
+      'Tambah pelajar',
+      fieldHtml('Minggu', selectHtml('aw', WEEKS, defaultWk, weekLabel))
+      + fieldHtml('Nama pelajar', '<input type="text" id="an" maxlength="80">')
+      + fieldHtml('Nombor matrik', '<input type="text" id="am" maxlength="30">')
+      + `<div class="fl">Tidak hadir kelas</div><div>${checksHtml}</div>`,
+      isKuliah ? 'abk' : 'abt'
+    );
+
+  const targetType = isKuliah ? 'k' : 't';
+  const list = extra.absen
+    .filter((a) => a.t === targetType)
+    .sort((a, b) => a.w - b.w || a.n.localeCompare(b.n));
+
+  if (!list.length) {
+    return `${html}<p class="em">Belum ada rekod.</p>`;
+  }
+
+  let currentWk = 0;
+  list.forEach((item) => {
+    if (item.w !== currentWk) {
+      currentWk = item.w;
+      html += `<h3>${weekLabel(currentWk)}</h3>`;
+    }
+    html += `<div class="rw"><span class="tx"><b>${escapeHtml(item.n)}</b><small>${escapeHtml(item.m)} · ${item.c.join(', ')}</small></span>${deleteBtnHtml('absen', item.id)}</div>`;
+  });
+
+  return html;
+}
+
+function renderLeaveView() {
+  const used = extra.cuti.reduce((sum, item) => sum + item.n, 0);
+  const balance = 12 - used;
+  const pct = Math.min(100, (used / 12) * 100);
+  const balClass = balance < 0 ? 'ng' : '';
+
+  let html = sectionHeaderHtml('Cuti')
+    + `<div class="rw" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between"><span>Diambil: <b>${used}</b> / 12 hari</span><span class="${balClass}">Baki: <b>${balance}</b> hari</span></div><span class="pg"><i style="width:${pct}%"></i></span></div>`
+    + formBoxHtml(
+      'Rekod cuti',
+      fieldHtml('Tarikh mula', '<input type="date" id="cd">')
+      + fieldHtml('Bilangan hari', '<input type="number" id="cn" min="1" max="12" value="1">')
+      + fieldHtml('Catatan (pilihan)', '<input type="text" id="cr" maxlength="80">'),
+      'cuti'
+    );
+
+  extra.cuti
+    .slice()
+    .sort((a, b) => (a.d < b.d ? -1 : 1))
+    .forEach((item) => {
+      const noteText = item.r ? ` · ${escapeHtml(item.r)}` : '';
+      html += `<div class="rw"><span class="tx"><b>${formatOptionalDate(item.d)}</b><small>${item.n} hari${noteText}</small></span>${deleteBtnHtml('cuti', item.id)}</div>`;
+    });
+
+  return html;
+}
+
+function renderProgramView() {
+  const t0 = todayStr();
+  let html = sectionHeaderHtml('Program / Aktiviti') + formBoxHtml(
+    'Tambah program',
+    fieldHtml('Nama program / aktiviti', '<input type="text" id="prn" maxlength="100">')
+    + fieldHtml('Tarikh', '<input type="date" id="prd">')
+    + fieldHtml('Waktu', timeSelectHtml('prt'))
+    + fieldHtml('Tempat', '<input type="text" id="prp" maxlength="60">')
+    + fieldHtml('Catatan (pilihan)', '<input type="text" id="prc" maxlength="100">'),
+    'prog'
+  );
+
+  if (!extra.prog.length) {
+    return `${html}<p class="em">Belum ada program atau aktiviti.</p>`;
+  }
+
+  extra.prog
+    .slice()
+    .sort((a, b) => (a.d || '9').localeCompare(b.d || '9') || toMinutes(a.t) - toMinutes(b.t))
+    .forEach((p) => {
+      const isPast = p.d && p.d < t0 ? ' pst' : '';
+      const placeText = p.p ? ` · ${escapeHtml(p.p)}` : '';
+      const noteLine = p.c ? `<small>${escapeHtml(p.c)}</small>` : '';
+      html += `<div class="rw${isPast}"><span class="tx"><b>${escapeHtml(p.n)}</b><small>${formatOptionalDate(p.d)} · ${p.t}${placeText}</small>${noteLine}</span>${deleteBtnHtml('prog', p.id)}</div>`;
+    });
+
+  return html;
+}
+
+function renderAduanView() {
+  const defaultWk = defaultWeek();
+  let html = sectionHeaderHtml('Aduan') + formBoxHtml(
+    'Tambah aduan',
+    fieldHtml('Minggu', selectHtml('adw', WEEKS, defaultWk, weekLabel))
+    + fieldHtml('Daripada kelas', selectHtml('adc', CLASSES, 'KTL1'))
+    + fieldHtml('Aduan tentang apa', '<textarea id="adt" rows="3" maxlength="300" placeholder="Nyatakan butiran aduan..."></textarea>')
+    + fieldHtml('Catatan / Tindakan (pilihan)', '<input type="text" id="adr" maxlength="100">'),
+    'aduan'
+  );
+
+  if (!extra.aduan.length) {
+    return `${html}<p class="em">Belum ada rekod aduan.</p>`;
+  }
+
+  extra.aduan
+    .slice()
+    .sort((a, b) => (b.w - a.w) || (b.d || '').localeCompare(a.d || ''))
+    .forEach((item) => {
+      const dateNote = item.d ? ` · ${formatShortDate(item.d)}` : '';
+      const actionLine = item.r ? `<small>Catatan: ${escapeHtml(item.r)}</small>` : '';
+      html += `<div class="rw"><span class="tx"><b>${escapeHtml(item.c)} · ${weekLabel(item.w)}${dateNote}</b><small>${escapeHtml(item.t)}</small>${actionLine}</span>${deleteBtnHtml('aduan', item.id)}</div>`;
+    });
+
+  return html;
+}
+
+const VIEW_MAP = {
+  sem: renderSemesterView,
+  wk: renderWeeklyScheduleView,
+  gt: renderGantiView,
+  ab: renderAttendanceView,
+  cu: renderLeaveView,
+  pr: renderProgramView,
+  ad: renderAduanView
+};
+
+/* ---- Kotak Reminder (Wing Kanan) ---- */
+function renderReminderBox() {
+  const refDate = mod === 'todo' ? cur : todayStr();
+  const items = [];
+  const endDate = addDays(refDate, 45);
+
+  PUBLIC_HOLIDAYS
+    .filter((p) => p.date >= refDate && p.date <= endDate)
+    .forEach((p) => {
+      items.push({
+        sort: `${p.date}-0`,
+        cls: 'ph',
+        tag: 'Cuti Umum',
+        title: p.name,
+        meta: `${formatFullDate(p.date)} · ${p.scope}`
+      });
+    });
+
+  extra.ganti
+    .filter((g) => g.rd >= refDate || g.cd >= refDate)
+    .forEach((g) => {
+      const isReplacement = g.rd >= refDate;
+      const d = isReplacement ? g.rd : g.cd;
+      const timeStr = isReplacement ? g.rt : g.ct;
+      const placeStr = g.rp ? ` · ${g.rp}` : '';
+      items.push({
+        sort: `${d}-1`,
+        cls: 'gt',
+        tag: 'Kelas Ganti',
+        title: `${g.c} (${isReplacement ? 'Ganti' : 'Batal'})`,
+        meta: `${formatOptionalDate(d)} · ${timeStr}${placeStr}`
+      });
+    });
+
+  extra.prog
+    .filter((p) => p.d && p.d >= refDate)
+    .forEach((p) => {
+      const placeStr = p.p ? ` · ${p.p}` : '';
+      items.push({
+        sort: `${p.d}-2`,
+        cls: '',
+        tag: 'Program',
+        title: p.n,
+        meta: `${formatOptionalDate(p.d)} · ${p.t}${placeStr}`
+      });
+    });
+
+  items.sort((a, b) => a.sort.localeCompare(b.sort));
+  const top = items.slice(0, 8);
+
+  const listHtml = top.length
+    ? top.map((x) => `<div class="rm-item ${x.cls}"><small>${escapeHtml(x.tag)}</small><b>${escapeHtml(x.title)}</b><small>${escapeHtml(x.meta)}</small></div>`).join('')
+    : '<p class="rm-empty">Tiada peringatan kelas ganti, program, atau cuti umum terdekat.</p>';
+
+  return `<aside class="rm-box" aria-label="Reminder"><h2><span>Reminder</span><span class="rm-badge">Ganti · Program · Cuti</span></h2>${listHtml}</aside>`;
+}
+
+function render() {
+  const isTodo = mod === 'todo';
+  const mainHtml = isTodo
+    ? (view === 'day' ? renderDayView() : view === 'week' ? renderWeekView() : renderAllView())
+    : VIEW_MAP[mod]();
+
+  $('#app').innerHTML = `<div class="hd-title">Tugasan Tutor</div>${topHeroBarHtml()}<div class="layout-wing"><div class="main-col">${moduleBarHtml()}${mainHtml}</div>${renderReminderBox()}</div>`;
+  $('#nav').style.display = isTodo ? '' : 'none';
+  $('#fab').style.display = isTodo ? '' : 'none';
+  document.querySelectorAll('#nav button').forEach((btn) => {
+    btn.classList.toggle('on', btn.dataset.v === view);
+  });
+}
+
+function syncDraftTask() {
+  if (!draftTask) {
+    return;
+  }
+  const titleEl = $('#ti');
+  const dateEl = $('#dt');
+  const timeEl = $('#tm');
+  if (titleEl) {
+    draftTask.t = titleEl.value;
+  }
+  if (dateEl && dateEl.value) {
+    draftTask.date = dateEl.value;
+  }
+  if (timeEl) {
+    draftTask.time = timeEl.value;
+  }
+}
+
+function openTaskSheet(shouldFocus) {
+  const sheetEl = $('#sh');
+  sheetEl.className = 'on';
+
+  const repeatSegs = [['d', 'Harian'], ['w', 'Mingguan'], ['o', 'Sekali']]
+    .map(([k, label]) => `<button data-a="rep" data-k="${k}" class="${draftTask.r === k ? 'on' : ''}">${label}</button>`)
+    .join('');
+
+  const dowChips = draftTask.r === 'w'
+    ? `<div class="chips">${[1, 2, 3, 4, 5, 6, 0].map((idx) => `<button data-a="dow" data-i="${idx}" class="${draftTask.dow === idx ? 'on' : ''}">${DAY_NAMES[idx].slice(0, 3)}</button>`).join('')}</div>`
+    : '';
+
+  const dateField = draftTask.r === 'o'
+    ? `<label class="fl">Tarikh<input type="date" id="dt" value="${draftTask.date}"></label>`
+    : '';
+
+  sheetEl.innerHTML = `<div class="bk" data-a="close"></div><div class="pn"><h2>Tugasan baru</h2><input id="ti" type="text" placeholder="Apa yang perlu dibuat?" maxlength="120" value="${escapeHtml(draftTask.t)}"><div class="seg">${repeatSegs}</div>${dowChips}${dateField}<label class="fl">Masa (pilihan)<input type="time" id="tm" value="${draftTask.time}"></label><button class="sv" data-a="save">Simpan</button></div>`;
+
+  if (shouldFocus) {
+    $('#ti').focus();
+  }
+}
+
+function saveTask() {
+  syncDraftTask();
+  const title = draftTask.t.trim();
+  if (!title) {
+    $('#ti').focus();
+    return;
+  }
+  tasks.push({
+    id: makeId(),
+    t: title,
+    r: draftTask.r,
+    dow: draftTask.dow,
+    date: draftTask.date || cur,
+    time: draftTask.time,
+    from: cur,
+    done: {}
+  });
+  if (draftTask.r === 'o') {
+    cur = draftTask.date || cur;
+  }
+  $('#sh').className = '';
+  draftTask = null;
+  persist();
+  render();
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-a]');
+  if (!el) {
+    return;
+  }
+  const action = el.dataset.a;
+
+  if (action === 'tg') {
+    const task = tasks.find((item) => item.id === el.dataset.id);
+    if (task) {
+      const doneKey = task.r === 'o' ? task.date : cur;
+      task.done = task.done || {};
+      if (task.done[doneKey]) {
+        delete task.done[doneKey];
+      } else {
+        task.done[doneKey] = true;
+      }
+      persist();
+      render();
+    }
+    return;
+  }
+
+  if (action === 'prev') {
+    cur = addDays(cur, -1);
+  } else if (action === 'next') {
+    cur = addDays(cur, 1);
+  } else if (action === 'tod') {
+    cur = todayStr();
+  } else if (action === 'pw') {
+    cur = addDays(cur, -7);
+  } else if (action === 'nw') {
+    cur = addDays(cur, 7);
+  } else if (action === 'go') {
+    cur = el.dataset.s;
+    view = 'day';
+  } else if (action === 'v') {
+    view = el.dataset.v;
+    arm = null;
+  } else if (action === 'del') {
+    if (arm === el.dataset.id) {
+      tasks = tasks.filter((item) => item.id !== arm);
+      arm = null;
+      persist();
+    } else {
+      arm = el.dataset.id;
+    }
+  } else if (action === 'new') {
+    draftTask = { r: 'd', dow: parseDate(cur).getDay(), date: cur, time: '', t: '' };
+    openTaskSheet(true);
+    return;
+  } else if (action === 'close') {
+    $('#sh').className = '';
+    draftTask = null;
+    return;
+  } else if (action === 'rep') {
+    syncDraftTask();
+    draftTask.r = el.dataset.k;
+    openTaskSheet(false);
+    return;
+  } else if (action === 'dow') {
+    syncDraftTask();
+    draftTask.dow = Number(el.dataset.i);
+    openTaskSheet(false);
+    return;
+  } else if (action === 'save') {
+    saveTask();
+    return;
+  }
+
+  render();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.id === 'ti') {
+    saveTask();
+  }
+});
+
+const quickAddHtml = () => `<div class="qa"><input type="text" id="qin" placeholder="Tambah benda yang perlu diselesaikan..." maxlength="120"><button data-x="qa">Tambah</button></div>`;
+
+function quickAddTask() {
+  const inputEl = $('#qin');
+  const text = inputEl ? inputEl.value.trim() : '';
+  if (!text) {
+    if (inputEl) {
+      inputEl.focus();
+    }
+    return;
+  }
+  tasks.push({
+    id: makeId(),
+    t: text,
+    r: 'o',
+    dow: 0,
+    date: cur,
+    time: '',
+    from: cur,
+    qa: true,
+    done: {}
+  });
+  view = 'day';
+  persist();
+  render();
+  $('#qin').focus();
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.id === 'qin') {
+    quickAddTask();
+  }
+});
+
+function exportBackupJson() {
+  const payload = JSON.stringify({ tasks, x: extra, exportedAt: new Date().toISOString() }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `tugasan-tutor-${todayStr()}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
+  const okEl = $('#ok');
+  if (okEl) {
+    okEl.className = 'ok';
+    okEl.textContent = 'Fail JSON berjaya dimuat turun.';
+  }
+}
+
+function saveModuleRecord(key) {
+  const setErr = (msg) => {
+    const errEl = $('#er');
+    if (errEl) {
+      errEl.textContent = msg;
+    }
+    return false;
+  };
+
+  const record = { id: makeId() };
+  let targetKey = key;
+
+  if (key === 'sched') {
+    Object.assign(record, {
+      w: Number(getVal('sw')),
+      d: Number(getVal('sy')),
+      t: readTimeSelect('st'),
+      c: getVal('sc'),
+      p: getVal('sp').trim()
+    });
+  } else if (key === 'ganti') {
+    Object.assign(record, {
+      c: getVal('fc'),
+      cw: Number(getVal('fcw')),
+      cd: getVal('fcd'),
+      ct: readTimeSelect('fct'),
+      cp: getVal('fcp').trim(),
+      rw: Number(getVal('frw')),
+      rd: getVal('frd'),
+      rt: readTimeSelect('frt'),
+      rp: getVal('frp').trim()
+    });
+    if (!record.cd || !record.rd) {
+      return setErr('Sila pilih tarikh batal dan tarikh ganti.');
+    }
+  } else if (key === 'abk' || key === 'abt') {
+    const checkedClasses = [...document.querySelectorAll('.ac:checked')].map((cb) => cb.value);
+    Object.assign(record, {
+      t: key === 'abk' ? 'k' : 't',
+      w: Number(getVal('aw')),
+      n: getVal('an').trim(),
+      m: getVal('am').trim(),
+      c: checkedClasses
+    });
+    if (!record.n || !record.m) {
+      return setErr('Sila isi nama dan nombor matrik.');
+    }
+    if (!record.c.length) {
+      return setErr('Sila tick sekurang-kurangnya satu kelas.');
+    }
+    targetKey = 'absen';
+  } else if (key === 'prog') {
+    Object.assign(record, {
+      n: getVal('prn').trim(),
+      d: getVal('prd'),
+      t: readTimeSelect('prt'),
+      p: getVal('prp').trim(),
+      c: getVal('prc').trim()
+    });
+    if (!record.n) {
+      return setErr('Sila isi nama program atau aktiviti.');
+    }
+  } else if (key === 'aduan') {
+    Object.assign(record, {
+      w: Number(getVal('adw')),
+      c: getVal('adc'),
+      t: getVal('adt').trim(),
+      r: getVal('adr').trim(),
+      d: todayStr()
+    });
+    if (!record.t) {
+      return setErr('Sila isi aduan tentang apa.');
+    }
+  } else {
+    const daysNum = Math.max(1, Math.min(12, Math.round(Number(getVal('cn')) || 1)));
+    Object.assign(record, {
+      d: getVal('cd'),
+      n: daysNum,
+      r: getVal('cr').trim()
+    });
+    if (!record.d) {
+      return setErr('Sila pilih tarikh.');
+    }
+  }
+
+  extra[targetKey].push(record);
+  arm = null;
+  return true;
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-x]');
+  if (!el) {
+    return;
+  }
+  const xAction = el.dataset.x;
+  const dsMap = el.dataset;
+
+  if (xAction === 'm') {
+    mod = dsMap.m;
+    arm = null;
+    schedDraft = null;
+    schedMsg = '';
+    pendingImport = null;
+    importMsg = { t: '', err: false };
+  } else if (xAction === 'sub') {
+    sub = dsMap.s;
+  } else if (xAction === 'qa') {
+    quickAddTask();
+    return;
+  } else if (xAction === 'export') {
+    exportBackupJson();
+    return;
+  } else if (xAction === 'refresh-app') {
+    refreshApp();
+    return;
+  } else if (xAction === 'sch-pick') {
+    const picker = $('#schfile');
+    if (picker) {
+      picker.click();
+    }
+    return;
+  } else if (xAction === 'sch-confirm') {
+    confirmScheduleDraft();
+    return;
+  } else if (xAction === 'sch-cancel') {
+    schedDraft = null;
+  } else if (xAction === 'import-pick') {
+    const picker = $('#imp');
+    if (picker) {
+      picker.click();
+    }
+    return;
+  } else if (xAction === 'import-confirm') {
+    applyPendingImport();
+    return;
+  } else if (xAction === 'import-cancel') {
+    pendingImport = null;
+    importMsg = { t: '', err: false };
+  } else if (xAction === 'pw' || xAction === 'nw') {
+    const seq = weekSequence();
+    const at = Math.max(0, seq.indexOf(wsel));
+    wsel = seq[Math.min(seq.length - 1, Math.max(0, at + (xAction === 'nw' ? 1 : -1)))];
+  } else if (xAction === 'del') {
+    if (arm === dsMap.id) {
+      extra[dsMap.k] = extra[dsMap.k].filter((item) => item.id !== arm);
+      arm = null;
+      persist();
+    } else {
+      arm = dsMap.id;
+    }
+  } else if (xAction === 'save') {
+    if (!saveModuleRecord(dsMap.k)) {
+      return;
+    }
+    persist();
+  } else {
+    return;
+  }
+
+  render();
+});
+
+document.addEventListener('change', (e) => {
+  const dsMap = e.target.dataset;
+  if (dsMap.x === 'sd') {
+    extra.start = e.target.value;
+    persist();
+    render();
+  } else if (dsMap.x === 'bd') {
+    extra.breakStart = e.target.value;
+    persist();
+    render();
+  } else if (dsMap.x === 'note') {
+    extra.notes[dsMap.w] = e.target.value;
+    persist();
+  }
+});
+
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'imp') {
+    return;
+  }
+  handleImportFile(e.target.files && e.target.files[0]);
+  e.target.value = '';
+});
+
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'schfile') {
+    handleScheduleFile(e.target.files && e.target.files[0]);
+    e.target.value = '';
+    return;
+  }
+  if (!schedDraft || !schedDraft.items) {
+    return;
+  }
+  if (e.target.id === 'dscope') {
+    schedDraft.scope = Number(e.target.value);
+    return;
+  }
+  const key = e.target.dataset && e.target.dataset.draft;
+  const idx = Number(e.target.dataset && e.target.dataset.i);
+  const wk = schedDraft.weeks;
+  if (wk && key === 'wk-start' && wk.start) {
+    wk.start.on = e.target.checked;
+    return;
+  }
+  if (wk && key === 'wk-break' && wk.brk) {
+    wk.brk.on = e.target.checked;
+    return;
+  }
+  if (wk && key === 'wk-note') {
+    const found = wk.notes.find((x) => x.n === Number(e.target.dataset.n));
+    if (found) {
+      found.on = e.target.checked;
+    }
+    return;
+  }
+  const item = schedDraft.items[idx];
+  if (!key || !item) {
+    return;
+  }
+  if (key === 'on') {
+    item.on = e.target.checked;
+  } else if (key === 'p') {
+    item.p = e.target.value;
+  } else if (key === 'c') {
+    item.c = e.target.value;
+    if (item.c) {
+      item.on = true;
+      const box = document.querySelector(`[data-draft="on"][data-i="${idx}"]`);
+      if (box) {
+        box.checked = true;
+      }
+    }
+  }
+});
+
+render();
+
+</script>
+<script>
+// Daftar service worker (perlu HTTPS atau localhost). Bila versi baru tersedia, halaman dimuat semula sekali.
+if ('serviceWorker' in navigator) {
+  var hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (hadController && !window.__reloaded) {
+      window.__reloaded = true;
+      window.location.reload();
+    }
+  });
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').then(function (reg) { reg.update(); }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
